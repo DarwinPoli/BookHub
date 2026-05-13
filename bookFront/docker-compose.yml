@@ -1,0 +1,15 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: bookfront-web:latest
+    ports:
+      - "8080:80"
+    environment:
+      # Backend FastAPI: por defecto el API en el host (puerto 8000).
+      # Con otro contenedor en la misma red: API_UPSTREAM=http://api:8000
+      API_UPSTREAM: ${API_UPSTREAM:-http://host.docker.internal:8000}
+    extra_hosts:
+      # Linux: resuelve host.docker.internal al host (Docker 20.10+)
+      - "host.docker.internal:host-gateway"
